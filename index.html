@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aplikasi Hitung Otomatis - UTS Pemrograman Lanjut</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 300px;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #2e7d32;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Hitung Nilai Otomatis</h2>
+    <input type="number" id="nilai1" placeholder="Masukkan nilai pertama">
+    <input type="number" id="nilai2" placeholder="Masukkan nilai kedua">
+    <div class="result" id="hasil"></div>
+  </div>
+
+  <script>
+    const nilai1 = document.getElementById('nilai1');
+    const nilai2 = document.getElementById('nilai2');
+    const hasil = document.getElementById('hasil');
+
+    function hitung() {
+      const n1 = parseFloat(nilai1.value);
+      const n2 = parseFloat(nilai2.value);
+      if (!isNaN(n1) && !isNaN(n2)) {
+        hasil.textContent = `Hasil: ${n1 + n2}`;
+      } else {
+        hasil.textContent = '';
+      }
+    }
+
+    nilai1.addEventListener('input', hitung);
+    nilai2.addEventListener('input', hitung);
+  </script>
+
+</body>
+</html>
